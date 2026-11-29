@@ -24,7 +24,7 @@
         };
       };
 
-      extraConfig = ''
+      extraConfig = /* nu */ ''
         # `cd` to the directory provided by stdin
         def --env cdl [
           --physical(-p) # Resolve symbolic links
