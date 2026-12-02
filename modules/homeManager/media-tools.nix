@@ -19,6 +19,27 @@
         };
       };
 
+      mpv = {
+        enable = true;
+        config = {
+          profile = "high-quality";
+          vo = "gpu-next";
+          autofit-larger = "100%x100%";
+
+          scale = "ewa_lanczossharp";
+          dscale = "mitchell";
+          cscale = "ewa_lanczossharp";
+          gpu-shader-cache-dir = "~~cache/shaders/cache";
+
+          alang = "ja,jp,jpn,en,eng";
+          slang = "en,eng";
+
+          save-position-on-quit = true;
+          volume-max = 200;
+          keep-open = true;
+        };
+      };
+
       # Program to record and stream your screen.
       obs-studio.enable = true;
 

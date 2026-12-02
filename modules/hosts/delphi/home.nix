@@ -2,15 +2,10 @@
 {
   flake.modules.homeManager.delphiUser = { pkgs, ... }: {
     imports = with self.modules.homeManager; [
+      commonHome
       gnomeModule
-      xdgDirs
-
-      cliCorePackages
-      guiCorePackages
-
-      plasmaCursorTheme
-
       flatpakModule
+      plasmaCursorTheme
 
       artTools
       fishShell
