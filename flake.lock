@@ -99,11 +99,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796177798,
-        "narHash": "sha256-KUGBYTFtrCUNuuNMWdNxAc0ly/V84MjQe6wH5BUFvIA=",
+        "lastModified": 1796282365,
+        "narHash": "sha256-Ix1QvR3lYtHGctrZ74f5IthigmRzkEEt1yua2r+z2RM=",
         "owner": "Mrfiregem",
         "repo": "neovim-config",
-        "rev": "a5ed4160051909ebc0c6aaa657734d2344043c3b",
+        "rev": "c43e74dcbb15ba2a7e022caef5faec28afbfd7e6",
         "type": "github"
       },
       "original": {
