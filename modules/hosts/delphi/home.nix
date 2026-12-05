@@ -9,6 +9,7 @@
 
       artTools
       fishShell
+      gaming
       ghostty
       git
       jujutsu
