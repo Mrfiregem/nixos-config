@@ -1,3 +1,6 @@
-{ writers }:
+{ writeShellApplication }:
 
-writers.writeNuBin "md5rename" (builtins.readFile ./md5rename.nu)
+writeShellApplication {
+  name = "md5rename";
+  text = builtins.readFile ./md5rename.bash;
+}
