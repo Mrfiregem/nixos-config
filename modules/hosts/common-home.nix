@@ -10,6 +10,7 @@
       btop.enable = true; # TUI Process monitor.
       fd.enable = true; # Ergonomic `find` replacement.
       fzf.enable = true; # Fuzzy finder.
+      jq.enable = true; # JSON terminal processor.
       ripgrep.enable = true; # A `grep` replacement.
       tealdeer.enable = true; # Quick alternative to man pages.
       zoxide.enable = true; # Quickly navigate common folders.
