@@ -1,15 +1,17 @@
-const self = path self
+const SELF = path self
 
 # A collection of tools to help during YuGiOh! games.
-export def main [] {
-  let name = $self | path basename
+export def main []: nothing -> string {
+  let name = $SELF | path basename
   print $"Calling ($name) directly does nothing. Use one of the following subcommands:\n"
 
-  ^$nu.current-exe --no-config-file --commands $'use ($self)
+  ^$nu.current-exe --no-config-file --commands $'use ($SELF)
     scope commands | where name starts-with "ygo " | to nuon'
-  | from nuon
-  | format pattern $' - (ansi cyan_bold){name}(ansi reset): (ansi attr_dimmed){description}(ansi attr_normal)'
-  | to text
+  | try {
+    from nuon
+    | format pattern $' - (ansi cyan_bold){name}(ansi reset): (ansi attr_dimmed){description}(ansi attr_normal)'
+    | to text
+  } catch { "Could not get command list." }
 }
 
 # Determine which cards to send to the graveyard for Simultaneous Equation Cannons
