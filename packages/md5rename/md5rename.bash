@@ -6,10 +6,9 @@ die() {
 }
 
 gen_hashes() {
-	local dir="${1:-.}"
-	if ! [[ -d "$dir" ]]; then die "Directory '${dir}' does not exist"; fi
+	if ! [[ -d "$1" ]]; then die "Directory '${1}' does not exist"; fi
 
-	find "$dir" -mindepth 1 -type f -not -path '*/.*' -exec md5sum '{}' '+'
+	find "$1" -mindepth 1 -type f -not -path '*/.*' -exec md5sum '{}' '+'
 }
 
 main() {
@@ -36,7 +35,7 @@ main() {
 		else
 			echo '[DRY RUN]'
 		fi
-	done < <(gen_hashes "$1")
+	done < <(gen_hashes "${1:-.}")
 }
 
 while getopts ":hn" opt; do
