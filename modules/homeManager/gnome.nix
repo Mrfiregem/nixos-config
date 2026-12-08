@@ -98,6 +98,7 @@
           {
             "org/gnome/system/location".enabled = cfg.automaticLocation;
             "org/gnome/desktop/interface".clock-format = cfg.clockFormat;
+            "org/gnome/desktop/wm/preferences".button-layout = ":minimize,maximize,close";
           }
           # These are applied only when condition is met.
           (lib.mkIf cfg.usePointerCursor {
