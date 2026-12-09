@@ -3,7 +3,7 @@
     programs.starship = {
       enable = true;
       settings = {
-        command_timeout = 1000; # 1 second.
+        command_timeout = 1500; # 1.5 seconds.
         vcs.order = [
           "jj"
           "git"
