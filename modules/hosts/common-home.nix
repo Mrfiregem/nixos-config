@@ -22,7 +22,7 @@
     home.packages = [
       pkgs.ffmpeg # A video editing CLI utility.
       (pkgs.discord.override {
-        withMoonlight = true;
+        withEquicord = true;
       })
     ]
     ++ lib.lists.optional pkgs.stdenv.hostPlatform.isLinux pkgs.wl-clipboard;
