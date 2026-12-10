@@ -18,6 +18,7 @@
       nushell
       spicetify
       starshipPrompt
+      vscodeEditor
       zedEditor
     ];
 
