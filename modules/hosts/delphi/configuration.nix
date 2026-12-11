@@ -50,5 +50,11 @@
 
     # Use home-manager to manage userspace options.
     home-manager.users."cheer" = self.modules.homeManager.delphiUser;
+
+    # Install extra system packages for this host.
+    environment.systemPackages = with pkgs; [
+      man-pages
+      man-pages-posix
+    ];
   };
 }
