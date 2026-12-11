@@ -13,6 +13,18 @@
       jq.enable = true; # JSON terminal processor.
       ripgrep.enable = true; # A `grep` replacement.
       tealdeer.enable = true; # Quick alternative to man pages.
+      # A terminal file manager.
+      yazi = {
+        enable = true;
+        keymap = {
+          mgr.prepend_keymap = [
+            {
+              run = "open --hovered";
+              on = [ "<C-o>" ];
+            }
+          ];
+        };
+      };
       zoxide.enable = true; # Quickly navigate common folders.
 
       # GUI apps
