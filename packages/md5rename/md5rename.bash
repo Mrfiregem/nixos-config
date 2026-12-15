@@ -1,4 +1,4 @@
-: "${DRY_RUN:=0}"
+: "${DRY_RUN:=1}"
 
 die() {
 	printf '%s: %s: %s.\n' "${0##*/}" "${FUNCNAME[1]:-error}" "$1" >&2
@@ -11,7 +11,7 @@ gen_hashes() {
 	find "$1" -mindepth 1 -type f -not -path '*/.*' -exec md5sum '{}' '+'
 }
 
-main() {
+rename_files() {
 	echo "Renaming files..."
 	while IFS= read -r item; do
 		local hash orig base parent ext new
@@ -35,20 +35,24 @@ main() {
 		else
 			echo '[DRY RUN]'
 		fi
-	done < <(gen_hashes "${1:-.}")
+	done < <(gen_hashes "${1}")
+
+	if [[ $DRY_RUN -eq 1 ]]; then
+		echo "Pass -c to confirm renaming these files."
+	fi
 }
 
-while getopts ":hn" opt; do
+while getopts ":hc" opt; do
 	case "$opt" in
 	h)
 		cat <<-EOF
 			Recursively rename all files in a directory to their md5sum.
-			usage: ${0##*/} [-hn] <DIR>
+			usage: ${0##*/} [-hc] <DIR>
 		EOF
 		exit 0
 		;;
-	n)
-		DRY_RUN=1
+	c)
+		DRY_RUN=0
 		;;
 	'?')
 		die "Unknown option: '-${OPTARG}'"
@@ -57,4 +61,10 @@ while getopts ":hn" opt; do
 done
 shift $((OPTIND - 1))
 
-main "$@"
+if [[ $# -eq 0 ]]; then
+	die 'No directory given'
+fi
+
+for dir in "$@"; do
+	rename_files "$dir"
+done
