@@ -1,3 +1,5 @@
+{ self, ... }:
+
 {
   flake.modules.homeManager.commonHome = { lib, pkgs, ... }: {
     # Manage XDG base directories.
@@ -31,12 +33,23 @@
       firefox.enable = true; # A web browser.
       keepassxc.enable = true; # A password manager.
     };
-    home.packages = [
-      pkgs.ffmpeg # A video editing CLI utility.
-      (pkgs.discord.override {
-        withEquicord = true;
-      })
-    ]
-    ++ lib.lists.optional pkgs.stdenv.hostPlatform.isLinux pkgs.wl-clipboard;
+
+    # Other programs that don't take configuration.
+    home.packages =
+      let
+        inherit (pkgs.stdenv.hostPlatform) system isLinux;
+      in
+      [
+        # A video editing CLI utility.
+        pkgs.ffmpeg
+        # Online chatting app.
+        (pkgs.discord.override {
+          withEquicord = true;
+        })
+
+        # Rename files in a directory to their hashes.
+        self.packages.${system}.md5rename
+      ]
+      ++ lib.lists.optionals isLinux [ pkgs.wl-clipboard ];
   };
 }
