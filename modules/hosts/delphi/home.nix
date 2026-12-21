@@ -38,5 +38,7 @@
     programs.fish.enable = true;
     programs.nushell.enable = true;
     programs.zsh.enable = true;
+    # Use starship as the shell prompt.
+    programs.starship.enable = true;
   };
 }
