@@ -8,14 +8,12 @@
       plasmaCursorTheme
 
       artTools
-      fishShell
       gaming
       ghostty
       git
       jujutsu
       mediaTools
       neovimEditor
-      nushell
       spicetify
       starshipPrompt
       vscodeEditor
@@ -35,5 +33,10 @@
     ];
 
     home.packages = [ pkgs.marktext ];
+
+    # Enable shell(s) for user.
+    programs.fish.enable = true;
+    programs.nushell.enable = true;
+    programs.zsh.enable = true;
   };
 }

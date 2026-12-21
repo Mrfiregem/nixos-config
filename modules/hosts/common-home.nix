@@ -2,6 +2,9 @@
 
 {
   flake.modules.homeManager.commonHome = { lib, pkgs, ... }: {
+    # Configure shells for when user enables them.
+    imports = [ self.modules.homeManager.shellConfigs ];
+
     # Manage XDG base directories.
     xdg.enable = true;
 

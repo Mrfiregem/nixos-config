@@ -1,8 +1,6 @@
 {
-  flake.modules.homeManager.nushell = { pkgs, ... }: {
+  flake.modules.homeManager.nushellConfig = { pkgs, ... }: {
     programs.nushell = {
-      enable = true;
-
       plugins = with pkgs.nushellPlugins; [
         query
         formats

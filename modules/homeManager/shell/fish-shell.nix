@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.fishShell =
+  flake.modules.homeManager.fishConfig =
     {
       nixosConfig,
       pkgs,
@@ -8,8 +8,6 @@
     }:
     {
       programs.fish = {
-        enable = true;
-
         functions = {
           nix-switch = {
             description = "Rebuild the NixOS configuration flake.";
