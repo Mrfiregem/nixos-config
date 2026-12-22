@@ -35,9 +35,12 @@
     home.packages = [ pkgs.marktext ];
 
     # Enable shell(s) for user.
-    programs.fish.enable = true;
-    programs.nushell.enable = true;
-    # Use starship as the shell prompt.
-    programs.starship.enable = true;
+    my.shellConfigs = {
+      enabled = [
+        "fish"
+        "nushell"
+      ];
+      useStarship = true;
+    };
   };
 }
