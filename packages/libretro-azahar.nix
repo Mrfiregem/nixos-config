@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libretro-azahar";
-  version = "2127.1";
+  version = "2127.1.1";
 
   src = fetchzip {
     url = "https://github.com/azahar-emu/azahar/releases/download/${finalAttrs.version}/azahar-unified-source-${finalAttrs.version}.tar.xz";
-    hash = "sha256-VJJ0JaNZIj/zrP2rpavsA6DWYWgkvZ57FWzzhWnoQwI=";
+    hash = "sha256-BWr+vPMFfwXcTQYAum+r9bsgiKf/GeJ4iB6784quLsI=";
   };
 
   nativeBuildInputs = [
