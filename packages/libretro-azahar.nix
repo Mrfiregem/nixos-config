@@ -21,9 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
     pkg-config
+    python3
   ];
-
-  buildInputs = [ python3 ];
 
   cmakeFlags = [
     "-DENABLE_LIBRETRO=ON"
