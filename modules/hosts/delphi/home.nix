@@ -28,10 +28,11 @@
     # Have Home Manager manage itself.
     programs.home-manager.enable = true;
 
+    # Install other apps for the user.
     services.flatpak.packages = [
+      "app.zen_browser.zen"
       "io.github.TeamWheelWizard.WheelWizard"
     ];
-
     home.packages = [ pkgs.marktext ];
 
     # Enable shell(s) for user.
