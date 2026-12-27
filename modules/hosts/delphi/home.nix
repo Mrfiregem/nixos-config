@@ -33,7 +33,10 @@
       "app.zen_browser.zen"
       "io.github.TeamWheelWizard.WheelWizard"
     ];
-    home.packages = [ pkgs.marktext ];
+    home.packages = with pkgs; [
+      marktext
+      sable-desktop
+    ];
 
     # Enable shell(s) for user.
     my.shellConfigs = {
