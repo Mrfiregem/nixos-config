@@ -34,8 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    install -Dm755 "$(find . -type f -name 'azahar_libretro.so' -print -quit)" \
-      "$out/lib/retroarch/cores/azahar_libretro.so"
+    install -Dm755 ./bin/Release/azahar_libretro.so "$out/lib/retroarch/cores/azahar_libretro.so"
 
     runHook postInstall
   '';
@@ -48,6 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "An open-source 3DS emulator project based on Citra.";
     homepage = "https://azahar-emu.org/";
-    license = lib.licenses.gpl3;
+    license = lib.licenses.gpl3Plus;
   };
 })
