@@ -34,7 +34,7 @@
       "io.github.TeamWheelWizard.WheelWizard"
     ];
     home.packages = with pkgs; [
-      marktext
+      obsidian
       sable-desktop
     ];
 
