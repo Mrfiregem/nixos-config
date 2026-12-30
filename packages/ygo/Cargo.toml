@@ -1,0 +1,8 @@
+[package]
+name = "ygo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+textwrap = { version = "0.16.4", features = ["terminal_size"] }
